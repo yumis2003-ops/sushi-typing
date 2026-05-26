@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap');
+
+:root {
+  --bg-color: #f4ede3;
+  --primary-color: #3e8e41; /* 和風の緑 */
+  --accent-color: #d32f2f; /* 赤身の色 */
+  --text-main: #333;
+  --text-light: #fff;
+  --wood-color: #e6a86e;
+  --wood-dark: #b87c4a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  background-color: var(--bg-color);
+  background-image: radial-gradient(#d3c6b1 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.app-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none; /* UIの隙間から物理演算エリアを触れるように（基本は触らないが） */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modal Screens */
+.modal-screen {
+  pointer-events: auto; /* ボタン等を押せるように */
+  margin: auto;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 4px solid var(--primary-color);
+  border-radius: 20px;
+  padding: 40px 60px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.title {
+  color: var(--primary-color);
+  font-size: 3rem;
+  margin: 0 0 10px 0;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--text-main);
+  margin-bottom: 30px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #1b5e20, 0 10px 20px rgba(0,0,0,0.2);
+  transition: all 0.1s;
+  font-family: inherit;
+}
+
+.btn-primary:active {
+  transform: translateY(6px);
+  box-shadow: 0 0px 0 #1b5e20, 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.instructions {
+  margin-top: 30px;
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+.result-stats {
+  margin-bottom: 30px;
+  font-size: 1.5rem;
+  text-align: left;
+  display: inline-block;
+}
+.stat span {
+  font-weight: bold;
+  color: var(--accent-color);
+  font-size: 2rem;
+}
+
+/* Game Screen */
+.game-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  pointer-events: auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.9), transparent);
+  text-shadow: 1px 1px 0px #fff;
+}
+
+.time-display {
+  color: #333;
+}
+
+.score-display {
+  color: var(--accent-color);
+}
+
+/* Lane Area */
+.lane-area {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.lane-container {
+  position: absolute;
+  width: 100%;
+  height: 120px;
+}
+
+.lane-belt {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  transform: translateY(-50%);
+  background: #444;
+  border-top: 4px solid #222;
+  border-bottom: 4px solid #222;
+  box-shadow: inset 0 10px 20px rgba(0,0,0,0.3), 0 10px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+/* ベルトの柄 */
+.lane-belt::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background-image: repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.05) 40px, rgba(255,255,255,0.05) 80px);
+  animation: beltMove 2s linear infinite;
+}
+
+@keyframes beltMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-80px); }
+}
+
+.sushi-plate {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 240px;
+  height: 100px;
+  background: radial-gradient(circle at center, #fff 0%, #eee 70%, #ccc 100%);
+  border-radius: 50%;
+  box-shadow: 0 10px 15px rgba(0,0,0,0.4), inset 0 -5px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.sushi-visual {
+  font-size: 3rem;
+  margin-right: 10px;
+  filter: drop-shadow(2px 4px 2px rgba(0,0,0,0.2));
+}
+
+.sushi-word {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  background: rgba(255,255,255,0.8);
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+/* Typing Area */
+.typing-area {
+  position: absolute;
+  bottom: 120px; /* 物理ブロックの上に配置 */
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  border: 4px solid var(--primary-color);
+  border-radius: 20px;
+  padding: 20px 60px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
+.kana-display {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.roman-display {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.typed {
+  color: #ccc; /* 入力済みは薄く */
+}
+
+.untyped {
+  color: #333; /* 未入力は濃く */
+}
